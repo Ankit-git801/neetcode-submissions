@@ -1,12 +1,14 @@
 class Solution {
 public:
-int solve(int i,vector<int>&nums,vector<int>&robed){
+int solve(vector<int>&nums,int i,vector<int>&dp){
     if(i>=nums.size())return 0;
-    if(robed[i]!=-1)return robed[i];
-    return robed[i]= max(nums[i]+solve(i+2,nums,robed),solve(i+1,nums,robed));
+    if(dp[i]!=-1)return dp[i];
+    return dp[i]=max(nums[i]+solve(nums,i+2,dp),solve(nums,i+1,dp));
 }
+
+
     int rob(vector<int>& nums) {
-        vector<int>robed(nums.size(),-1);
-        return solve(0,nums,robed);
+        vector<int>dp(nums.size()+1,-1);
+        return solve(nums,0,dp);
     }
 };
