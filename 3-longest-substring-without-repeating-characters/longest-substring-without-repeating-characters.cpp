@@ -3,9 +3,8 @@ public:
     int lengthOfLongestSubstring(string s) {
         unordered_map<char,int>mpp;
         int n=s.size();
-        if(n<1)return 0;
         int j=0;
-        int ans=1;
+        int ans=0;
         for(int i=0;i<n;i++){
         mpp[s[i]]++;
             if(mpp[s[i]]>1){
