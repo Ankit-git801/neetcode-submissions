@@ -6,19 +6,21 @@ public:
         for(int i=0;i<prerequisites.size();i++){
             adj[prerequisites[i][1]].push_back(prerequisites[i][0]);
         }
-        for(int i=0;i<adj.size();i++){
-            for(int &u:adj[i])indegree[u]++;
+        for(int i=0;i<numCourses;i++){
+            for(int &u : adj[i])indegree[u]++;
         }
         queue<int>q;
-        for(int i=0;i<indegree.size();i++)if(indegree[i]==0)q.push(i);
+        for(int i=0;i<numCourses;i++){
+    if(indegree[i]==0) q.push(i);
+}
         vector<int>ans;
         while(!q.empty()){
             int cur=q.front();
             q.pop();
             ans.push_back(cur);
-            for(int &x:adj[cur]){
-                indegree[x]--;
-                if(indegree[x]==0)q.push(x);
+            for(int &u: adj[cur]){
+                indegree[u]--;
+                if(indegree[u]==0)q.push(u);
             }
         }
         if(ans.size()!=numCourses)return {};
